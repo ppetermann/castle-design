@@ -1,8 +1,8 @@
-//! The ircord theme file restates castle.css's palette as seeds. These tests
-//! hold it to that: every seed ircord's importer needs is present in both
-//! modes, and each seed that is a castle token equals castle.css's value for
-//! that mode, so a colour change in the sheet fails here until the theme
-//! follows.
+//! The ircord theme file restates castle.css's palette as seeds and its shape
+//! tokens as CSS. These tests hold it to that: every seed ircord's importer
+//! needs is present in both modes, and each seed or shape variable that is a
+//! castle token equals castle.css's value (per mode for a colour), so a change
+//! in the sheet fails here until the theme follows.
 
 const THEME: &str = include_str!("../assets/ircord-castle.ircord-theme.json");
 const CSS: &str = castle_design::CSS;
@@ -89,4 +89,37 @@ fn theme_css_root_rule_wins_over_ircord_appearance() {
     // ircord writes its settings as `:root:root`; a plain `:root` loses.
     assert!(THEME.contains(":root:root {"));
     assert!(!THEME.contains("\\n:root {"));
+}
+
+/// The value of `--name` in `css`, as written.
+fn value<'a>(css: &'a str, name: &str) -> &'a str {
+    let decl = format!("--{name}: ");
+    let at = css.find(&decl).unwrap_or_else(|| panic!("no --{name}")) + decl.len();
+    &css[at..][..css[at..].find(';').unwrap()]
+}
+
+#[test]
+fn theme_shape_variables_are_castle_tokens() {
+    let theme = THEME.replace("\\\"", "\"");
+    for (var, tok) in [
+        ("radius", "r-m"),
+        ("radius-large", "r-l"),
+        ("font-ui", "font"),
+        ("font-mono", "mono"),
+    ] {
+        assert_eq!(value(&theme, var), value(CSS, tok), "--{var} vs --{tok}");
+    }
+}
+
+#[test]
+fn conversation_blur_sits_on_a_pseudo_element() {
+    // A backdrop-filter on .chat-main makes it the containing block of ircord's
+    // fixed members drawer, which lives inside it.
+    let rule = THEME
+        .split(".chat-main::before {")
+        .nth(1)
+        .expect("the conversation's blur rule");
+    let body = &rule[..rule.find('}').unwrap()];
+    assert!(body.contains(" backdrop-filter: blur("));
+    assert!(!THEME.contains(".chat-main {"));
 }

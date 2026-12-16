@@ -3,6 +3,16 @@
 Each release is a tag (`vX.Y.Z`) that apps pin. While the crate is 0.x, a
 renamed or removed token, class or public item bumps the minor version.
 
+## Unreleased
+
+### Fixed
+
+- The ircord theme blurs the conversation from `.chat-main::before` instead of
+  `.chat-main`, so ircord's members drawer keeps its place on a dual-screen
+  device. The blur now also shows below 1100 px.
+- The ircord theme's `--font-ui` and `--font-mono` are castle.css's `--font`
+  and `--mono` in full; a few fallback families were missing.
+
 ## 0.1.11
 
 ### Added

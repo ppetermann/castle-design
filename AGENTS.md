@@ -40,9 +40,9 @@ Fleet flow: `/home/ppetermann/agents/firstmate/.agents/skills/fleet-delivery-flo
 - **Release = merge to main**, then the owner or firstmate tags a version
   (`git tag -a vX.Y.Z <merge-sha> -m "castle-design X.Y.Z" && git push origin
   vX.Y.Z`) matching `version` in `Cargo.toml`, a `CHANGELOG.md` section of that
-  number and the `tag` in the README's quick start, all set in the PR that
-  releases it. Apps pick it up by
-  bumping their `tag` and running `cargo update -p castle-design`.
+  number and the `tag` under the README's "Using it from an app", all set in the
+  PR that releases it. Apps pick it up by bumping their `tag` and running
+  `cargo update -p castle-design`.
 
 ## Maintaining this file
 

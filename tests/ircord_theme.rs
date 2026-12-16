@@ -115,6 +115,11 @@ fn theme_shape_variables_are_castle_tokens() {
 fn conversation_blur_sits_on_a_pseudo_element() {
     // A backdrop-filter on .chat-main makes it the containing block of ircord's
     // fixed members drawer, which lives inside it.
-    assert!(THEME.contains(".chat-main::before {"));
+    let rule = THEME
+        .split(".chat-main::before {")
+        .nth(1)
+        .expect("the conversation's blur rule");
+    let body = &rule[..rule.find('}').unwrap()];
+    assert!(body.contains(" backdrop-filter: blur("));
     assert!(!THEME.contains(".chat-main {"));
 }

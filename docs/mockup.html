@@ -353,24 +353,28 @@ dialog.dialog::backdrop { background: var(--scrim); }
 .hint { color: var(--muted); font-size: var(--t-s); max-width: 70ch; margin: 0 0 var(--s3); }
 
 /* ---------- 7. status ---------- */
+/* a dot's ring and a badge's wash are mixed over --surface, not over what lies
+   behind, so both keep their contrast on any ground: a selected row, a tile,
+   a sheet over its scrim. A hairline keeps a badge's pill in sight where its
+   wash is the colour of its ground (an accent badge in a selected row) */
 .dot { flex: none; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--muted); }
 .dot.sm { width: .5rem; height: .5rem; }
-.dot.ok { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) var(--tint-strong), transparent); }
-.dot.warn { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) var(--tint-strong), transparent); }
-.dot.err { background: var(--err); box-shadow: 0 0 0 4px color-mix(in srgb, var(--err) var(--tint-strong), transparent); }
-.dot.info { background: var(--info); box-shadow: 0 0 0 4px color-mix(in srgb, var(--info) var(--tint-strong), transparent); }
-.dot.ask { background: var(--ask); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask) var(--tint-strong), transparent); }
+.dot.ok { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) var(--tint-strong), var(--surface)); }
+.dot.warn { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) var(--tint-strong), var(--surface)); }
+.dot.err { background: var(--err); box-shadow: 0 0 0 4px color-mix(in srgb, var(--err) var(--tint-strong), var(--surface)); }
+.dot.info { background: var(--info); box-shadow: 0 0 0 4px color-mix(in srgb, var(--info) var(--tint-strong), var(--surface)); }
+.dot.ask { background: var(--ask); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask) var(--tint-strong), var(--surface)); }
 .dot.sm.ok, .dot.sm.warn, .dot.sm.err, .dot.sm.info, .dot.sm.ask { box-shadow: none; }
 .badge { display: inline-flex; align-items: center; gap: .35em; padding: 0 .6em; border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 600; line-height: 1.5rem; white-space: nowrap; vertical-align: middle;
-  color: var(--muted); background: color-mix(in srgb, var(--muted) var(--tint-faint), transparent); }   /* faint, not soft: muted words on a soft muted wash fall under 4.5:1 */
-.badge.ok { color: var(--ok-text); background: color-mix(in srgb, var(--ok) var(--tint-soft), transparent); }
-.badge.warn { color: var(--warn-text); background: color-mix(in srgb, var(--warn) var(--tint-soft), transparent); }
-.badge.err { color: var(--err-text); background: color-mix(in srgb, var(--err) var(--tint-soft), transparent); }
-.badge.info { color: var(--info-text); background: color-mix(in srgb, var(--info) var(--tint-soft), transparent); }
-.badge.ask { color: var(--ask-text); background: color-mix(in srgb, var(--ask) var(--tint-soft), transparent); }
-.badge.accent { color: var(--accent-text); background: var(--accent-soft); }
-.badge.outline { background: none; border: 1px solid currentColor; }
-.badge.hue { color: var(--hue-text); background: color-mix(in srgb, var(--hue-ink) var(--tint-soft), transparent); }
+  color: var(--muted); background: color-mix(in srgb, var(--muted) var(--tint-faint), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }   /* faint, not soft: muted words on a soft muted wash fall under 4.5:1 */
+.badge.ok { color: var(--ok-text); background: color-mix(in srgb, var(--ok) var(--tint-soft), var(--surface)); }
+.badge.warn { color: var(--warn-text); background: color-mix(in srgb, var(--warn) var(--tint-soft), var(--surface)); }
+.badge.err { color: var(--err-text); background: color-mix(in srgb, var(--err) var(--tint-soft), var(--surface)); }
+.badge.info { color: var(--info-text); background: color-mix(in srgb, var(--info) var(--tint-soft), var(--surface)); }
+.badge.ask { color: var(--ask-text); background: color-mix(in srgb, var(--ask) var(--tint-soft), var(--surface)); }
+.badge.accent { color: var(--accent-text); background: color-mix(in srgb, var(--accent) var(--tint-soft), var(--surface)); }
+.badge.outline { background: var(--surface); border: 1px solid currentColor; box-shadow: none; }
+.badge.hue { color: var(--hue-text); background: var(--hue-wash); }
 .badge .dot { width: .4rem; height: .4rem; box-shadow: none; background: currentColor; }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border-radius: var(--r-m); border: 1px solid var(--line); border-left: 4px solid var(--muted);
   background: var(--glass-strong); color: var(--text-soft); }
@@ -409,7 +413,7 @@ dialog.dialog::backdrop { background: var(--scrim); }
 .state-card > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
 .state-card > header > b { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .state-card .dot { background: var(--tone); box-shadow: none; }
-.state-card:is(.ok, .done, .working, .waiting, .needs-decision, .blocked, .failed) .badge { color: var(--tone-text); background: color-mix(in srgb, var(--tone) var(--tint-soft), transparent); }
+.state-card:is(.ok, .done, .working, .waiting, .needs-decision, .blocked, .failed) .badge { color: var(--tone-text); background: color-mix(in srgb, var(--tone) var(--tint-soft), var(--surface)); }
 .state-card .task { min-width: 0; color: var(--muted); font: var(--t-xs)/1.5 var(--mono); overflow-wrap: anywhere; }
 .state-card > ul { margin: var(--s1) 0 0; padding-left: 1.2em; color: var(--text-soft); font-size: var(--t-s); overflow-wrap: anywhere; }
 

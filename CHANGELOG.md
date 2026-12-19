@@ -11,7 +11,10 @@ renamed or removed token, class or public item bumps the minor version.
 - Tests: `tests/contrast.rs` holds a status dot and a stepper's current disc
   to 3:1 against the ring drawn around them as well as on the surface (a
   tile's `--glass` included for the dots), an
-  `.input`'s edge to 3:1, and a done step's ✓ to 4.5:1.
+  `.input`'s edge to 3:1, and a done step's ✓ to 4.5:1. Every badge,
+  every ringed dot, a failed step and a stepper's current disc are also checked
+  in a selected and a hovered row, on a tile, on a sunken well and on a sheet
+  or a confirm over its scrim.
 
 ### Changed
 
@@ -31,6 +34,25 @@ renamed or removed token, class or public item bumps the minor version.
   just under 3:1 against its ring.
 - The ircord theme's light green and orange follow `--ok` and `--warn`. An app
   that overrides one of these colours checks it with its `-text` partner.
+- A badge's wash and a dot's ring are mixed over `--surface` instead of
+  `transparent`, and a `.badge.outline` is on `--surface`. In light, the words
+  of an ok, warn or err badge were 4.2:1 in a selected row and 4.4:1 on a
+  tile, and such a dot 2.9:1 against its ring in a selected row. Both now have
+  the same contrast on every ground: at least 5:1 and 3.4:1. An app that draws
+  its own badge with a `transparent` wash should mix it over `--surface` too.
+- So a badge is the same pill everywhere. In light it is visibly lighter than
+  before on the page, a tile and glass, and most of all in a selected row,
+  whose tint it no longer takes. In dark it is a little lighter on the page, a
+  tile and `--bg-sunken`, a little darker on strong glass and `--surface-2`,
+  and no longer lighter than a selected row. Dark plain and info badges in a
+  selected row on strong glass or `--surface-2` were 4.2:1 to 4.4:1 and pass
+  now too.
+- A checklist's failed step and the halo of a stepper's current disc are mixed
+  over `--surface` the same way: on a confirm over a sheet, in light, the
+  failed step's `!` was 3.9:1 and an ok, warn or err disc 2.7:1.
+- A badge has a `--line` hairline inside its edge, so its pill still shows
+  where its wash is the colour of its ground (an accent badge in a selected
+  row, a plain one on glass).
 
 ### Fixed
 

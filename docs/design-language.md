@@ -89,7 +89,7 @@ where the fills are pale, as `--accent-contrast` is on the accent),
 ### Status
 
 Two values each: the vivid one for dots and fills (3:1 against a surface is
-enough for a shape, and a dot keeps it against its own ring too), the `-text` one for words (4.5:1 on `--bg`, `--surface`,
+enough for a shape, and a dot keeps it against its own ring too, on a tile as well), the `-text` one for words (4.5:1 on `--bg`, `--surface`,
 `--surface-2` and strong glass, and on its own badge wash; `tests/contrast.rs`
 checks every text token on every one of those grounds).
 
@@ -115,7 +115,7 @@ never a literal colour or percentage. There are three tints and one edge:
 | --- | --- | --- |
 | `--tint-faint` | 6 % | a quiet fill: today's column, an automation's slot, a plain (muted) badge |
 | `--tint-soft` | 15 % | a wash under words: a badge, `--accent-soft`, a slot, a failed step |
-| `--tint-strong` | 22 % | a halo: a dot's ring, a current step's halo |
+| `--tint-strong` | 20 % | a halo: a dot's ring, a current step's halo |
 | `--tint-edge` | 45 % | a rim: a tile's or stat's hover border, `--ring`, a past slot's bar |
 
 A plain badge takes faint, not soft: `--muted` words on a soft muted wash

@@ -9,7 +9,8 @@ renamed or removed token, class or public item bumps the minor version.
 
 - `--line-field`, the edge of an `.input`.
 - Tests: `tests/contrast.rs` holds a status dot and a stepper's current disc
-  to 3:1 against the ring drawn around them as well as on the surface, an
+  to 3:1 against the ring drawn around them as well as on the surface (a
+  tile's `--glass` included for the dots), an
   `.input`'s edge to 3:1, and a done step's ✓ to 4.5:1.
 
 ### Changed
@@ -26,6 +27,8 @@ renamed or removed token, class or public item bumps the minor version.
 - Light `--warn` `#ea580c` → `#c94c0a`: a warning dot was 2.4:1 against its
   own ring on `--bg`. Light `--warn-text` `#9e4908` → `#9c4808`, for the same
   reason as `--ok-text`.
+- `--tint-strong` 22 → 20 %: in light, an ok, warn or err dot on a tile was
+  just under 3:1 against its ring.
 - The ircord theme's light green and orange follow `--ok` and `--warn`. An app
   that overrides one of these colours checks it with its `-text` partner.
 

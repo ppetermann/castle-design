@@ -678,8 +678,8 @@ fn a_placeholder_meets_aa_in_its_field() {
 #[test]
 fn status_marks_and_input_edges_meet_3_to_1() {
     // a status dot and an input's border, read from their rules, on every
-    // ground, and the dot against the ring it is drawn in; table rules and
-    // buttons keep the lighter --line-strong
+    // ground, and the dot against the ring it is drawn in, on a tile too;
+    // table rules and buttons keep the lighter --line-strong
     let mut check = Check(Vec::new());
     for (rule, property) in [
         (".dot.ok", "background"),
@@ -692,7 +692,13 @@ fn status_marks_and_input_edges_meet_3_to_1() {
         let value = rule_value(rule, property);
         let colour = &value[value.find("var(").expect("a token")..];
         for theme in THEMES {
-            for (ground, bg) in grounds(theme) {
+            let mut grounds = grounds(theme);
+            if rule.starts_with(".dot") {
+                let tile = eval(&rule_value(".tile", "background"), theme, 0.0);
+                let bg = eval("var(--bg)", theme, 0.0);
+                grounds.push(("a tile", tile.over(bg)));
+            }
+            for (ground, bg) in grounds {
                 let what = format!("{rule}'s {property} on {ground}");
                 let fg = eval(colour, theme, 0.0);
                 check.pair(&what, theme, fg, bg, AA_LARGE_OR_LINE);

@@ -107,7 +107,7 @@
      quiet fill (today's column, an automation's slot), soft for a wash under
      words (a badge, a selected row, a slot), strong for a dot's ring and a
      current step's halo; edge for a hover rim and the focus ring */
-  --tint-faint: 6%; --tint-soft: 15%; --tint-strong: 22%; --tint-edge: 45%;
+  --tint-faint: 6%; --tint-soft: 15%; --tint-strong: 20%; --tint-edge: 45%;
   --sheet-w: 27.5rem;       /* a sheet, and the room a docked one takes beside the page */
   --track-caps: .05em;      /* letter-spacing of every small uppercase label */
 

@@ -112,11 +112,11 @@ It is violet so it reads apart from the accent (an action) and from warn (a
 problem); `--ask` reaches 3:1 on every surface, as a bar must.
 
 Washes are mixed from the vivid value at a named strength, never a literal
-colour or percentage. A badge's wash and a dot's ring are mixed over the
-surface: `color-mix(in srgb, var(--ok) var(--tint-soft), var(--surface))`.
+colour or percentage. A badge's wash, a failed step's, a dot's ring and a
+stepper's halo are mixed over the surface: `color-mix(in srgb, var(--ok) var(--tint-soft), var(--surface))`.
 They are opaque, so their contrast does not depend on what lies behind. A wash
-that tints its own ground (a selected row, a failed step, a stepper's halo) is
-mixed into `transparent`. There are three tints and one edge:
+that tints its own ground (a selected row, today's column) is mixed into
+`transparent`. There are three tints and one edge:
 
 | token | value | for |
 | --- | --- | --- |
@@ -125,8 +125,7 @@ mixed into `transparent`. There are three tints and one edge:
 | `--tint-strong` | 20 % | a halo: a dot's ring, a current step's halo |
 | `--tint-edge` | 45 % | a rim: a tile's or stat's hover border, `--ring`, a past slot's bar |
 
-A plain badge takes faint, not soft: `--muted` words on a soft muted wash
-fall under 4.5:1 in light. The few other mixes are not tints of a colour
+A plain badge takes faint, not soft, so it stays quieter than a toned one. The few other mixes are not tints of a colour
 over its ground: a lit lamp's glow (60 % and 35 % of the lamp's own colour),
 a danger card's rim (`--err` 50 % into `--line`) and the quiet backdrop
 (`--bg` 55 %).
@@ -389,9 +388,10 @@ Each entry: what it is, how it is drawn, which app has it today.
   header dot; lights' "not seen yet"; maia's chip dots; llm-proxy's pills.
 - **Badge** (`.badge`): 13 px (12 px dense) 600 in a pill on a `--tint-soft` wash (a plain one `--tint-faint`);
   ok / warn / err / info / ask / accent / muted; `.outline` (rimmed, on `--surface`) for a count; `.hue` in the element's
-  own hue (`--hue-text` on `--hue-wash`). Every badge is opaque, with
-  a `--line` hairline inside its edge, so its pill shows where the wash is the
-  colour of the ground (an accent badge in a selected row). One component for lights'
+  own hue (`--hue-text` on `--hue-wash`). Every badge is opaque;
+  each has a `--line` hairline inside its edge (an `.outline` its own rim), so
+  its pill shows where the wash is the colour of the ground (an accent badge in
+  a selected row). One component for lights'
   badges, maia's chips and llm-proxy's pills. maia's `.chip` keeps working as
   an alias (its plugin contract names it).
 - **Note** (`.note`): a strong-glass line with a 4 px coloured left bar: what
@@ -612,7 +612,8 @@ Each entry: what it is, how it is drawn, which app has it today.
   bold, and the app says which step is current without it, with
   `aria-current="step"` on the here step and the state in the list's
   accessible name, as the mockup draws it. A stepper sits on a card, like
-  the checklist, where every tone disc keeps its 3:1. No app has it yet; an agent's chat (OpenUI) is the first candidate, for an
+  the checklist; every tone disc keeps its 3:1 in its halo wherever it stands.
+  No app has it yet; an agent's chat (OpenUI) is the first candidate, for an
   agent's change or task.
 - **Progress** (`progress.progress`): a native `<progress value max>`, an
   accent bar on a `--line-strong` track, a pill .5rem high, beside the words

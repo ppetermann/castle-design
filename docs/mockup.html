@@ -98,8 +98,9 @@
   --page: 72rem;            /* content width */
   --card-min: 17rem;        /* a tile in a grid */
   --nav-w: 14.5rem;         /* a sidebar */
-  /* tints: the strengths a colour is mixed at over its ground. faint for a
-     quiet fill (today's column, an automation's slot), soft for a wash under
+  /* tints: the strengths a colour is mixed at, over its ground, or
+     over --surface for a badge, a failed step, a dot's ring and a step's halo.
+     faint for a quiet fill (today's column, an automation's slot), soft for a wash under
      words (a badge, a selected row, a slot), strong for a dot's ring and a
      current step's halo; edge for a hover rim and the focus ring */
   --tint-faint: 6%; --tint-soft: 15%; --tint-strong: 20%; --tint-edge: 45%;
@@ -366,7 +367,7 @@ dialog.dialog::backdrop { background: var(--scrim); }
 .dot.ask { background: var(--ask); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ask) var(--tint-strong), var(--surface)); }
 .dot.sm.ok, .dot.sm.warn, .dot.sm.err, .dot.sm.info, .dot.sm.ask { box-shadow: none; }
 .badge { display: inline-flex; align-items: center; gap: .35em; padding: 0 .6em; border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 600; line-height: 1.5rem; white-space: nowrap; vertical-align: middle;
-  color: var(--muted); background: color-mix(in srgb, var(--muted) var(--tint-faint), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }   /* faint, not soft: muted words on a soft muted wash fall under 4.5:1 */
+  color: var(--muted); background: color-mix(in srgb, var(--muted) var(--tint-faint), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }   /* faint, not soft: a plain badge stays quieter than a toned one */
 .badge.ok { color: var(--ok-text); background: color-mix(in srgb, var(--ok) var(--tint-soft), var(--surface)); }
 .badge.warn { color: var(--warn-text); background: color-mix(in srgb, var(--warn) var(--tint-soft), var(--surface)); }
 .badge.err { color: var(--err-text); background: color-mix(in srgb, var(--err) var(--tint-soft), var(--surface)); }
@@ -824,7 +825,7 @@ details.diffblock > pre { margin: var(--s1) 0 0; max-height: 18rem; }
 .checklist li.head { justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); padding-top: 0; border-bottom-color: var(--line-strong); }
 .checklist .head > b { font-weight: 600; overflow-wrap: anywhere; }
 .checklist .head .count { color: var(--muted); font: var(--t-xs)/1.5 var(--mono); white-space: nowrap; }
-.checklist .n.failed { background: color-mix(in srgb, var(--err) var(--tint-soft), transparent); border-color: var(--err); color: var(--err-text); }
+.checklist .n.failed { background: color-mix(in srgb, var(--err) var(--tint-soft), var(--surface)); border-color: var(--err); color: var(--err-text); }
 .checklist .n.skipped { border-style: dashed; }
 .checklist li.cur .sp > b { color: var(--accent-text); }
 .checklist li.skipped .sp { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
@@ -854,7 +855,7 @@ ol.stepper li.here.ok { --step-tone: var(--ok); --step-text: var(--ok-text); }
 ol.stepper li.here.ask { --step-tone: var(--ask); --step-text: var(--ask-text); }
 ol.stepper li.here.warn { --step-tone: var(--warn); --step-text: var(--warn-text); }
 ol.stepper li.here.err { --step-tone: var(--err); --step-text: var(--err-text); }
-ol.stepper li.here i::after { width: var(--here); height: var(--here); border-color: var(--step-tone); background: var(--step-tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--step-tone) var(--tint-strong), transparent); }
+ol.stepper li.here i::after { width: var(--here); height: var(--here); border-color: var(--step-tone); background: var(--step-tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--step-tone) var(--tint-strong), var(--surface)); }
 ol.stepper li.here.err i::after { background: var(--surface); border-width: 3px; }
 ol.stepper span { max-width: 100%; overflow-wrap: break-word; hyphens: manual; }
 
@@ -1010,7 +1011,7 @@ body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: light-dark(#
     </div>
     <h2 class="section-h">Status</h2>
     <div class="row-demo"><span class="dot ok"></span><span class="dot warn"></span><span class="dot err"></span><span class="dot info"></span><span class="dot ask"></span><span class="dot"></span>
-      <span class="badge ok">in sync</span><span class="badge warn">battery 12%</span><span class="badge err">offline</span><span class="badge">not seen yet</span><span class="badge info">public</span><span class="badge ask">your call</span><span class="badge accent">key required</span><span class="badge ok"><span class="dot"></span>connected</span></div>
+      <span class="badge ok">in sync</span><span class="badge warn">battery 12%</span><span class="badge err">offline</span><span class="badge">not seen yet</span><span class="badge info">public</span><span class="badge ask">your call</span><span class="badge outline">12</span><span class="badge accent">key required</span><span class="badge ok"><span class="dot"></span>connected</span></div>
     <div class="note ok"><span class="what">Confirmed:</span><span class="why">Floor lamp is on, 40 %.</span></div>
     <div class="note warn"><span class="what">2 devices need a room.</span><span class="why">A device can be switched only once it is in a room.</span><a href="#">Put them in a room</a></div>
     <div class="note err"><span class="what">MCP · weather</span><span class="why">connection refused after 3 tries</span><a href="#">Open</a></div>

@@ -219,6 +219,11 @@ fn status_grounds(theme: Theme) -> Vec<(String, Rgba)> {
     out
 }
 
+/// The one of those grounds a bare mark (a ringless dot, a rim, a disc) may
+/// miss: a selected row laid straight on a confirm over a sheet. A table's
+/// home is a .card.solid, there too, and a confirm holds a sentence.
+const NO_HOME: &str = "a selected row on a confirm over two scrims";
+
 struct Check(Vec<String>);
 
 impl Check {
@@ -301,10 +306,11 @@ fn every_badge_meets_aa_on_every_ground() {
     .collect();
     // an outline badge keeps its tone's words and takes its own background
     let outline = rule_value(".badge.outline", "background");
-    for i in 0..badges.len() {
-        let (rule, words, _) = badges[i].clone();
-        badges.push((format!("{rule}.outline"), words, outline.clone()));
-    }
+    let outlined: Vec<_> = badges
+        .iter()
+        .map(|(rule, words, _)| (format!("{rule}.outline"), words.clone(), outline.clone()))
+        .collect();
+    badges.extend(outlined);
     // a state card's badge takes the card's tone
     let card =
         ".state-card:is(.ok, .done, .working, .waiting, .needs-decision, .blocked, .failed) .badge";
@@ -406,7 +412,7 @@ fn rule_value(selector: &str, property: &str) -> String {
 }
 
 #[test]
-fn a_failed_step_meets_aa_on_every_surface() {
+fn a_failed_step_meets_aa_on_every_ground() {
     // the checklist's failed disc: its ! in err words on an err wash, its rim
     // in --err; read from the rule itself, so a change to it is checked too
     let mut check = Check(Vec::new());
@@ -417,28 +423,27 @@ fn a_failed_step_meets_aa_on_every_surface() {
         rule_value(rule, "border-color"),
     );
     for theme in THEMES {
-        for (ground, bg) in grounds(theme) {
+        for (ground, bg) in status_grounds(theme) {
             let fill = eval(&wash, theme, 0.0).over(bg);
             let what = format!("a failed step's mark on {ground}");
             check.pair(&what, theme, eval(&ink, theme, 0.0), fill, AA_TEXT);
             let what = format!("a failed step's rim on {ground}");
-            check.pair(&what, theme, eval(&rim, theme, 0.0), bg, AA_LARGE_OR_LINE);
+            if ground != NO_HOME {
+                check.pair(&what, theme, eval(&rim, theme, 0.0), bg, AA_LARGE_OR_LINE);
+            }
         }
     }
     check.done();
 }
 
 #[test]
-fn a_steppers_here_disc_meets_its_floor_on_a_card() {
+fn a_steppers_here_disc_meets_its_floor_on_every_ground() {
     // the stepper's current-step disc carries the state, so its fill is a
-    // shape (3:1). A stepper sits on a card, like the checklist, so the
-    // card grounds are the claim; the tone comes from each state's own
-    // rule, and the .err disc is a ring in the same tone. The halo around
-    // the disc is what it touches, so it is checked against that too
+    // shape (3:1); the tone comes from each state's own rule, and the .err
+    // disc is a ring in the same tone. The halo around the disc is what it
+    // touches, so it is checked against that as well as the ground
     let mut check = Check(Vec::new());
     for theme in THEMES {
-        let surface = eval("var(--surface)", theme, 0.0);
-        let glass = eval("var(--glass-strong)", theme, 0.0).over(eval("var(--bg)", theme, 0.0));
         for rule in [
             "ol.stepper li.here",
             "ol.stepper li.here.ok",
@@ -450,29 +455,14 @@ fn a_steppers_here_disc_meets_its_floor_on_a_card() {
             let tone = eval(&step_tone, theme, 0.0);
             let halo = ring_colour("ol.stepper li.here i::after");
             let halo = eval(&halo.replace("var(--step-tone)", &step_tone), theme, 0.0);
-            for (ground, bg) in [("--surface", surface), ("strong glass", glass)] {
-                check.pair(
-                    &format!("a stepper's {rule} disc in its halo on {ground}"),
-                    theme,
-                    tone,
-                    halo.over(bg),
-                    AA_LARGE_OR_LINE,
-                );
+            for (ground, bg) in status_grounds(theme) {
+                let what = format!("a stepper's {rule} disc in its halo on {ground}");
+                check.pair(&what, theme, tone, halo.over(bg), AA_LARGE_OR_LINE);
+                if ground != NO_HOME {
+                    let what = format!("a stepper's {rule} disc on {ground}");
+                    check.pair(&what, theme, tone, bg, AA_LARGE_OR_LINE);
+                }
             }
-            check.pair(
-                &format!("a stepper's {rule} disc on --surface"),
-                theme,
-                tone,
-                surface,
-                AA_LARGE_OR_LINE,
-            );
-            check.pair(
-                &format!("a stepper's {rule} disc on strong glass"),
-                theme,
-                tone,
-                glass,
-                AA_LARGE_OR_LINE,
-            );
         }
     }
     check.done();
@@ -533,17 +523,15 @@ fn hue_tokens_meet_aa_over_the_whole_hue_range() {
         for h in 0..360 {
             let hue = f64::from(h);
             let at = |v: &str| eval(v, theme, hue);
-            // a .badge.hue, plain or outlined, wherever a badge can stand
+            // a .badge.hue wherever a badge can stand
             for (ground, bg) in &status_grounds {
-                for rule in [".badge.hue", ".badge.outline"] {
-                    check.pair(
-                        &format!("--hue-text {h} on {rule} over {ground}"),
-                        theme,
-                        at(&rule_value(".badge.hue", "color")),
-                        at(&rule_value(rule, "background")).over(*bg),
-                        AA_TEXT,
-                    );
-                }
+                check.pair(
+                    &format!("--hue-text {h} on .badge.hue over {ground}"),
+                    theme,
+                    at(&rule_value(".badge.hue", "color")),
+                    at(&rule_value(".badge.hue", "background")).over(*bg),
+                    AA_TEXT,
+                );
             }
             for (ground, bg) in grounds(theme) {
                 // words in the hue: on the page, on a slot's wash
@@ -808,10 +796,7 @@ fn status_marks_and_input_edges_meet_3_to_1() {
             for (ground, bg) in grounds {
                 let what = format!("{rule}'s {property} on {ground}");
                 let fg = eval(colour, theme, 0.0);
-                // the one ground left out: a ringless dot in a selected row laid
-                // straight on a confirm over a sheet. A table's home is a
-                // .card.solid, there too, and a confirm holds a sentence
-                if ground != "a selected row on a confirm over two scrims" {
+                if ground != NO_HOME {
                     check.pair(&what, theme, fg, bg, AA_LARGE_OR_LINE);
                 }
                 if rule.starts_with(".dot") {

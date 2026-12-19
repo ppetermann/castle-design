@@ -89,14 +89,14 @@ where the fills are pale, as `--accent-contrast` is on the accent),
 ### Status
 
 Two values each: the vivid one for dots and fills (3:1 against a surface is
-enough for a shape), the `-text` one for words (4.5:1 on `--bg`, `--surface`,
+enough for a shape, and a dot keeps it against its own ring too), the `-text` one for words (4.5:1 on `--bg`, `--surface`,
 `--surface-2` and strong glass, and on its own badge wash; `tests/contrast.rs`
 checks every text token on every one of those grounds).
 
 | token | light | dark |
 | --- | --- | --- |
 | `--ok` / `--ok-text` | `#12883e` / `#137035` | `#22c55e` / `#4ade80` |
-| `--warn` / `--warn-text` | `#ea580c` / `#9e4908` | `#fb923c` / `#fdba74` |
+| `--warn` / `--warn-text` | `#c94c0a` / `#9c4808` | `#fb923c` / `#fdba74` |
 | `--err` / `--err-text` | `#dc2626` / `#b91c1c` | `#f87171` / `#fca5a5` |
 | `--info` / `--info-text` | `#1c549b` / the same | `#86b6ef` / the same |
 | `--ask` / `--ask-text` | `#6b4fb3` / `#573ba1` | `#b3a2ea` / `#c4b6f0` |

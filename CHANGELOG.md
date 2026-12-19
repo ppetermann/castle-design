@@ -8,6 +8,9 @@ renamed or removed token, class or public item bumps the minor version.
 ### Added
 
 - `--line-field`, the edge of an `.input`.
+- Tests: `tests/contrast.rs` holds a status dot and a stepper's current disc
+  to 3:1 against the ring drawn around them as well as on the surface, an
+  `.input`'s edge to 3:1, and a done step's ✓ to 4.5:1.
 
 ### Changed
 
@@ -19,8 +22,12 @@ renamed or removed token, class or public item bumps the minor version.
   well.
 - Light `--ok` `#16a34a` → `#12883e`: its dots and bars were 2.9:1 on `--bg`,
   and the white ✓ of a done step 3.3:1 on it. Light `--ok-text` `#137236` →
-  `#137035`, so a badge's words stay over 4.5:1 on the darker wash. The ircord
-  theme's light green follows. An app that overrides `--ok` checks both.
+  `#137035`, so a badge's words stay over 4.5:1 on the darker wash.
+- Light `--warn` `#ea580c` → `#c94c0a`: a warning dot was 2.4:1 against its
+  own ring on `--bg`. Light `--warn-text` `#9e4908` → `#9c4808`, for the same
+  reason as `--ok-text`.
+- The ircord theme's light green and orange follow `--ok` and `--warn`. An app
+  that overrides one of these colours checks it with its `-text` partner.
 
 ### Fixed
 

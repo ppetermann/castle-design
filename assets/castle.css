@@ -50,7 +50,7 @@
   --glass-strong:  light-dark(rgb(248 250 252 / .8), rgb(32 37 49 / .8));
   --line:          light-dark(rgb(20 30 50 / .1), rgb(255 255 255 / .08));
   --line-strong:   light-dark(rgb(20 30 50 / .22), rgb(255 255 255 / .18));
-  --line-field:    light-dark(#858a94, #6b6d73);   /* an input's edge: 3:1 on every surface; opaque, so its ground never thins it */
+  --line-field:    light-dark(#858a94, #6b6d73);   /* an input's edge: 3:1 on the page, a card, --surface-2 and strong glass; opaque, so its ground never thins it */
   --hover:         light-dark(rgb(20 30 50 / .05), rgb(255 255 255 / .06));
   --scrim:         light-dark(rgb(16 24 40 / .35), rgb(0 0 0 / .55));
 
@@ -69,7 +69,7 @@
 
   /* status: the vivid value for dots and fills, the -text value for words */
   --ok:        light-dark(#12883e, #22c55e);  --ok-text:   light-dark(#137035, #4ade80);
-  --warn:      light-dark(#ea580c, #fb923c);  --warn-text: light-dark(#9e4908, #fdba74);
+  --warn:      light-dark(#c94c0a, #fb923c);  --warn-text: light-dark(#9c4808, #fdba74);
   --err:       light-dark(#dc2626, #f87171);  --err-text:  light-dark(#b91c1c, #fca5a5);
   --info:      light-dark(#1c549b, #86b6ef);  --info-text: var(--info);   /* info is dark enough to be its own words */
   /* a question waiting for a person: a choice form's bar, a state card that needs a decision */

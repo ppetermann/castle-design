@@ -334,7 +334,8 @@ fn a_steppers_here_disc_meets_its_floor_on_a_card() {
     // the stepper's current-step disc carries the state, so its fill is a
     // shape (3:1). A stepper sits on a card, like the checklist, so the
     // card grounds are the claim; the tone comes from each state's own
-    // rule, and the .err disc is a ring in the same tone
+    // rule, and the .err disc is a ring in the same tone. The halo around
+    // the disc is what it touches, so it is checked against that too
     let mut check = Check(Vec::new());
     for theme in THEMES {
         let surface = eval("var(--surface)", theme, 0.0);
@@ -346,7 +347,19 @@ fn a_steppers_here_disc_meets_its_floor_on_a_card() {
             "ol.stepper li.here.warn",
             "ol.stepper li.here.err",
         ] {
-            let tone = eval(&rule_value(rule, "--step-tone"), theme, 0.0);
+            let step_tone = rule_value(rule, "--step-tone");
+            let tone = eval(&step_tone, theme, 0.0);
+            let halo = ring_colour("ol.stepper li.here i::after");
+            let halo = eval(&halo.replace("var(--step-tone)", &step_tone), theme, 0.0);
+            for (ground, bg) in [("--surface", surface), ("strong glass", glass)] {
+                check.pair(
+                    &format!("a stepper's {rule} disc in its halo on {ground}"),
+                    theme,
+                    tone,
+                    halo.over(bg),
+                    AA_LARGE_OR_LINE,
+                );
+            }
             check.pair(
                 &format!("a stepper's {rule} disc on --surface"),
                 theme,
@@ -665,13 +678,15 @@ fn a_placeholder_meets_aa_in_its_field() {
 #[test]
 fn status_marks_and_input_edges_meet_3_to_1() {
     // a status dot and an input's border, read from their rules, on every
-    // ground; table rules and buttons keep the lighter --line-strong
+    // ground, and the dot against the ring it is drawn in; table rules and
+    // buttons keep the lighter --line-strong
     let mut check = Check(Vec::new());
     for (rule, property) in [
         (".dot.ok", "background"),
         (".dot.warn", "background"),
         (".dot.err", "background"),
         (".dot.info", "background"),
+        (".dot.ask", "background"),
         (".input", "border"),
     ] {
         let value = rule_value(rule, property);
@@ -681,10 +696,22 @@ fn status_marks_and_input_edges_meet_3_to_1() {
                 let what = format!("{rule}'s {property} on {ground}");
                 let fg = eval(colour, theme, 0.0);
                 check.pair(&what, theme, fg, bg, AA_LARGE_OR_LINE);
+                if rule.starts_with(".dot") {
+                    let ring = eval(&ring_colour(rule), theme, 0.0).over(bg);
+                    let what = format!("{rule} in its ring on {ground}");
+                    check.pair(&what, theme, fg, ring, AA_LARGE_OR_LINE);
+                }
             }
         }
     }
     check.done();
+}
+
+/// The colour of the ring a rule's box-shadow draws.
+fn ring_colour(rule: &str) -> String {
+    let shadow = rule_value(rule, "box-shadow");
+    let start = shadow.find("color-mix(").expect("a tinted ring");
+    shadow[start..].to_owned()
 }
 
 #[test]

@@ -5,6 +5,23 @@ renamed or removed token, class or public item bumps the minor version.
 
 ## Unreleased
 
+### Added
+
+- `--line-field`, the edge of an `.input`.
+
+### Changed
+
+- An `.input`'s border is `--line-field` (`#858a94` light, `#6b6d73` dark)
+  instead of `--line-strong`: it reached 1.6:1 to 1.8:1, under the 3:1 a
+  control's edge needs. `--line-strong` keeps its value, so table rules,
+  dashed rows and buttons look as before; a disabled input keeps it too. An
+  app that restyles inputs by setting `--line-strong` sets `--line-field` as
+  well.
+- Light `--ok` `#16a34a` → `#12883e`: its dots and bars were 2.9:1 on `--bg`,
+  and the white ✓ of a done step 3.3:1 on it. Light `--ok-text` `#137236` →
+  `#137035`, so a badge's words stay over 4.5:1 on the darker wash. The ircord
+  theme's light green follows. An app that overrides `--ok` checks both.
+
 ### Fixed
 
 - The ircord theme blurs the conversation from `.chat-main::before` instead of

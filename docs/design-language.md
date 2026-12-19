@@ -63,7 +63,8 @@ where the fills are pale, as `--accent-contrast` is on the accent),
 | `--glass` | `rgb(228 233 240 / .46)` | `rgb(20 24 32 / .46)` | tiles (with `backdrop-filter: blur(2px)`) |
 | `--glass-strong` | `rgb(248 250 252 / .8)` | `rgb(32 37 49 / .8)` | panels, bars, menus, sheets (blur 12 px) |
 | `--line` | `rgb(20 30 50 / .1)` | `rgb(255 255 255 / .08)` | borders on glass |
-| `--line-strong` | `rgb(20 30 50 / .22)` | `rgb(255 255 255 / .18)` | input and button borders |
+| `--line-strong` | `rgb(20 30 50 / .22)` | `rgb(255 255 255 / .18)` | button and other control borders, table rules, dashed rows |
+| `--line-field` | `#858a94` | `#6b6d73` | an input's border: 3:1 on `--bg`, `--surface`, `--surface-2` and strong glass, since the edge is what shows where to type; opaque, so its ground never thins it |
 | `--hover` | `rgb(20 30 50 / .05)` | `rgb(255 255 255 / .06)` | a row or menu item under the pointer |
 | `--scrim` | `rgb(16 24 40 / .35)` | `rgb(0 0 0 / .55)` | behind a sheet or dialog |
 
@@ -94,7 +95,7 @@ checks every text token on every one of those grounds).
 
 | token | light | dark |
 | --- | --- | --- |
-| `--ok` / `--ok-text` | `#16a34a` / `#137236` | `#22c55e` / `#4ade80` |
+| `--ok` / `--ok-text` | `#12883e` / `#137035` | `#22c55e` / `#4ade80` |
 | `--warn` / `--warn-text` | `#ea580c` / `#9e4908` | `#fb923c` / `#fdba74` |
 | `--err` / `--err-text` | `#dc2626` / `#b91c1c` | `#f87171` / `#fca5a5` |
 | `--info` / `--info-text` | `#1c549b` / the same | `#86b6ef` / the same |
@@ -431,10 +432,10 @@ Each entry: what it is, how it is drawn, which app has it today.
   `.fill-phone` for equal columns on a phone only. Lights' On/Off/Toggle,
   maia's theme radios, llm-proxy's filter row, the calendar's ‹ Today › and
   its repeat choices.
-- **Inputs** (`.input`, `.field`): opaque surface, strong-line border, 6 px
+- **Inputs** (`.input`, `.field`): opaque surface, `--line-field` border, 6 px
   radius, `--tap` high; label above in 13 px (12 px dense) 600 muted, hint
   below; focus ring. A `select.input` keeps the browser's arrow. States:
-  `:disabled` sunken, dashed and muted; `[readonly]` on `--surface-2`;
+  `:disabled` sunken, dashed in `--line-strong` and muted; `[readonly]` on `--surface-2`;
   `aria-invalid="true"` rims it in `--err` (an err ring on focus), with a
   `.error` line under it saying what is wrong in words; a required field
   marks its label with a `.req` (an `aria-hidden` "*", the input carries

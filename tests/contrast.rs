@@ -524,63 +524,55 @@ fn words_on_a_vivid_fill_meet_aa() {
     // --on-fill on each fill it is drawn on, read from the rules: a count and
     // a danger button and an avatar's initials (on the --accent
     // fallback, the sheet's own fill when an app sets neither --avatar-bg nor
-    // --brand) are words (4.5:1); a done step's ✓ is a mark (3:1)
+    // --brand) are words, and a done step's ✓ is a small glyph: all 4.5:1
     let mut check = Check(Vec::new());
     let count_ink = rule_value("nav.tabs .count", "color");
     let badge_ink = rule_value(".nav-badge", "color");
     for theme in THEMES {
-        for (what, ink, fill, floor) in [
+        for (what, ink, fill) in [
             (
                 "a tab's count",
                 &count_ink,
                 rule_value("nav.tabs .count", "background"),
-                AA_TEXT,
             ),
             (
                 "a tab's .ask count",
                 &count_ink,
                 rule_value("nav.tabs .count.ask", "background"),
-                AA_TEXT,
             ),
             (
                 "a sidebar badge",
                 &badge_ink,
                 rule_value(".nav-badge", "background"),
-                AA_TEXT,
             ),
             (
                 "a sidebar .ask badge",
                 &badge_ink,
                 rule_value(".nav-badge.ask", "background"),
-                AA_TEXT,
             ),
             (
                 "a danger button",
                 &rule_value(".btn.danger", "color"),
                 rule_value(".btn.danger", "background"),
-                AA_TEXT,
             ),
             (
                 "a done step's mark",
                 &rule_value(".checklist .n.done", "color"),
                 rule_value(".checklist .n.done", "background"),
-                AA_LARGE_OR_LINE,
             ),
             (
                 "an avatar's initials on the accent",
                 &rule_value(".avatar", "color"),
                 rule_value(".avatar", "background"),
-                AA_TEXT,
             ),
             (
                 "a photo tile icon's initials on the accent",
                 &rule_value(".tile .tile-icon.photo", "color"),
                 rule_value(".tile .tile-icon.photo", "background"),
-                AA_TEXT,
             ),
         ] {
             let fill = eval(&fill, theme, 0.0);
-            check.pair(what, theme, eval(ink, theme, 0.0), fill, floor);
+            check.pair(what, theme, eval(ink, theme, 0.0), fill, AA_TEXT);
         }
     }
     check.done();
@@ -665,6 +657,31 @@ fn a_placeholder_meets_aa_in_its_field() {
         ] {
             let bg = eval(&field, theme, 0.0);
             check.pair(&format!("a placeholder on {field}"), theme, fg, bg, AA_TEXT);
+        }
+    }
+    check.done();
+}
+
+#[test]
+fn status_marks_and_input_edges_meet_3_to_1() {
+    // a status dot and an input's border, read from their rules, on every
+    // ground; table rules and buttons keep the lighter --line-strong
+    let mut check = Check(Vec::new());
+    for (rule, property) in [
+        (".dot.ok", "background"),
+        (".dot.warn", "background"),
+        (".dot.err", "background"),
+        (".dot.info", "background"),
+        (".input", "border"),
+    ] {
+        let value = rule_value(rule, property);
+        let colour = &value[value.find("var(").expect("a token")..];
+        for theme in THEMES {
+            for (ground, bg) in grounds(theme) {
+                let what = format!("{rule}'s {property} on {ground}");
+                let fg = eval(colour, theme, 0.0);
+                check.pair(&what, theme, fg, bg, AA_LARGE_OR_LINE);
+            }
         }
     }
     check.done();

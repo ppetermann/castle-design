@@ -43,8 +43,10 @@ renamed or removed token, class or public item bumps the minor version.
 - So a badge is the same pill everywhere. In light it is visibly lighter than
   before on the page, a tile and glass, and most of all in a selected row,
   whose tint it no longer takes. In dark it is a little lighter on the page, a
-  tile and `--bg-sunken`, a little darker on strong glass and `--surface-2`,
-  and no longer lighter than a selected row. Dark plain and info badges in a
+  tile and `--bg-sunken`, and a little darker on strong glass and
+  `--surface-2`. In a dark selected row it is darker than before: a toned
+  badge now about matches the row on a card, and is still lighter than the row
+  on the page, a tile and `--bg-sunken`. Dark plain and info badges in a
   selected row on strong glass or `--surface-2` were 4.2:1 to 4.4:1 and pass
   now too.
 - A checklist's failed step and the halo of a stepper's current disc are mixed
